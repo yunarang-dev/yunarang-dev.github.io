@@ -8,7 +8,7 @@ import { formatMessagePair, messages, wikiCopy } from '../../i18n/site';
 import '../../styles/wiki.css';
 
 const [projects, wikiEntries] = await Promise.all([
-  getCollection('projects'),
+  getCollection('projects', ({ data }) => data.featured),
   getCollection('projectWikis', ({ data }) => !data.draft),
 ]);
 const wikiProjects = projects

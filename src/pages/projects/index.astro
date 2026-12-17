@@ -9,7 +9,7 @@ import { messages, pageCopy } from '../../i18n/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/projects.css';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects', ({ data }) => data.featured)).sort((a, b) => a.data.order - b.data.order);
 const site = Astro.site ?? Astro.url;
 const projectsUrl = new URL('/projects/', site).href;
 const projectsSchema = {

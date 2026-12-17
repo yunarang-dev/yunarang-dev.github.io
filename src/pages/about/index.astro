@@ -12,7 +12,7 @@ if (!aboutEntry) {
 }
 
 const about = aboutEntry.data;
-const featuredProjectCodes = new Set(['AD', 'VX', 'LU']);
+const featuredProjectCodes = new Set(['AD', 'VX']);
 const featuredArchiveAreas = about.archiveAreas.filter((area: { code: string }) => featuredProjectCodes.has(area.code));
 const archiveCards = about.archiveAreas.filter((area: { code: string }) => !featuredProjectCodes.has(area.code));
 const archiveAreaHref = (area: { code: string; links?: { href: string }[] }) =>
@@ -177,7 +177,7 @@ const aboutSchema = {
           <article class="archive-card">
             <a
               class="archive-card__link"
-              href={archiveAreaHref(area)}
+              href={`/blog/?series=${encodeURIComponent(area.code)}`}
               aria-labelledby={`archive-area-title-${area.code.toLowerCase()}`}
             ></a>
             <p class="archive-code">{area.code}</p>
